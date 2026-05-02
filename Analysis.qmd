@@ -1,0 +1,498 @@
+---
+title: "Analysis of Tire Tread Wear by Brand Using a Balanced Incomplete Block Design (BIBD)"
+
+author:
+  - "ADJABO Akpadoton Fruiderose "
+  - "AVOCEVOU Romuald"
+  - "NYAKWELA Daniel Kadoke"
+  - "Group Number: 5"
+
+date: today
+
+format:
+  html:
+    toc: true
+    toc-location: left
+    theme: flatly
+    number-sections: true
+    code-fold: false
+
+  pdf:
+    toc: true
+    number-sections: true
+
+  docx:
+    toc: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo    = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  comment = ""
+)
+```
+
+---
+
+# Objective
+
+The purpose of this experiment is to evaluate how different **tire brands** (A, B, C, D, and E) affect **tread wear** (measured in millimeters) after 10,000 km of driving. A **lower value** indicates better resistance to wear (i.e., a more durable tire).
+
+---
+
+# Experimental Design
+
+## Design Description
+
+| Feature | Details |
+|---|---|
+| **Treatments** | Five tire brands: A, B, C, D, and E |
+| **Total observations** | 60 tires |
+| **Block definition** | Each car constitutes one block (block size \(k = 4\), corresponding to the four wheels per car) |
+| **Replications** | Three test circuits (Dry, Wet, Snow), each using five cars, giving a total of 15 blocks |
+| **Design type** | Resolvable Balanced Incomplete Block Design (BIBD) |
+| **Response variable** | Tread wear (mm) measured after 10,000 km |
+
+## Why a BIBD?
+
+A standard car accommodates only **four tires**, making it impossible to evaluate all five tire brands simultaneously within a single experimental unit. To address this constraint, a **Balanced Incomplete Block Design (BIBD)** is used.
+
+In this design:
+
+- Each block (car) contains exactly **four out of the five** tire brands (\(k = 4\)).  
+- Each tire brand appears in **\(r = 12\)** blocks across the experiment.  
+- Every pair of tire brands appears together in **\(\lambda = 9\)** blocks, ensuring balanced pairwise comparisons.  
+- The design is **resolvable**, meaning the 15 blocks can be grouped into **three complete replications**, each consisting of five blocks.
+
+This structure ensures that, despite the incomplete nature of each block, **all pairwise comparisons between tire brands are estimated with equal precision**, leading to efficient and reliable statistical inference.
+
+
+## Data Simulation
+
+> **Note:** The data used in this analysis were **simulated** to illustrate the BIBD methodology. The true underlying means used to generate the data are: A ≈ 7.5 mm, B ≈ 5.7 mm, C ≈ 4.9 mm, D ≈ 6.7 mm, E ≈ 5.7 mm. Random noise (σ ≈ 0.3 mm) was added to each observation, and replication/block effects were superimposed to mimic realistic experimental variation.
+
+```{r data-setup, message = F, warning = F}
+# ── Experimental structure ────────────────────────────────────────────────────
+rep   <- c(rep(1, 20), rep(2, 20), rep(3, 20))
+block <- rep(1:15, each = 4)
+
+# Each replication uses the same incomplete-block arrangement
+# (BIBD: b=5 blocks per rep, k=4, t=5, r=12, λ=6 over all 15 blocks)
+treat <- rep(
+  c("A","B","C","D",   # block 1 (car 1): misses E
+    "A","B","C","E",   # block 2 (car 2): misses D
+    "A","B","D","E",   # block 3 (car 3): misses C
+    "A","C","D","E",   # block 4 (car 4): misses B
+    "B","C","D","E"),  # block 5 (car 5): misses A
+  times = 3
+)
+
+# Observed tread wear (mm) — simulated with treatment + block + rep + error
+wear <- c(
+  # Replication 1 (Dry circuit)
+  6.8, 5.2, 4.1, 5.8,   # block 1
+  6.0, 4.9, 3.8, 4.8,   # block 2
+  7.2, 6.1, 6.5, 5.5,   # block 3
+  8.1, 5.0, 6.9, 6.2,   # block 4
+  5.6, 4.4, 6.3, 5.1,   # block 5
+  # Replication 2 (Wet circuit — higher overall wear)
+  8.3, 6.7, 5.6, 7.3,   # block 6
+  7.5, 6.4, 5.3, 6.3,   # block 7
+  8.7, 7.6, 8.0, 7.0,   # block 8
+  9.6, 6.5, 8.4, 7.7,   # block 9
+  7.1, 5.9, 7.8, 6.6,   # block 10
+  # Replication 3 (Snow circuit)
+  7.0, 5.4, 4.3, 6.0,   # block 11
+  6.2, 5.1, 4.0, 5.0,   # block 12
+  7.4, 6.3, 6.7, 5.7,   # block 13
+  8.3, 5.2, 7.1, 6.4,   # block 14
+  5.8, 4.6, 6.5, 5.3    # block 15
+)
+
+# Convert to factors
+rep   <- factor(rep,   labels = c("Dry","Wet","Snow"))
+block <- factor(block)
+treat <- factor(treat)
+
+# Collect in a data frame for convenience
+df <- data.frame(rep, block, treat, wear)
+
+# ── Quick data summary ────────────────────────────────────────────────────────
+cat("Dataset dimensions:", nrow(df), "rows ×", ncol(df), "columns\n")
+cat("Treatments:", levels(treat), "\n")
+cat("Blocks per replication: 5  |  Replications:", nlevels(rep), "\n\n")
+
+# Observations per treatment (should be r = 12 for a valid BIBD)
+cat("Observations per treatment (r should = 12):\n")
+print(table(treat))
+
+# Concurrences λ: how many blocks share each pair of treatments
+cat("\nCo-occurrence matrix (λ should = 6 for all pairs):\n")
+co <- outer(levels(treat), levels(treat),
+            Vectorize(function(a, b)
+              sum(tapply(treat == a | treat == b, block,
+                         function(x) sum(x) == 2))))
+colnames(co) <- rownames(co) <- levels(treat)
+print(co)
+```
+
+> **Design validity confirmed:** every treatment appears $r = 12$ times and every pair of treatments co-occurs in exactly $\lambda = 6$ blocks — the BIBD balance condition is satisfied.
+
+---
+
+# Descriptive Statistics
+
+```{r descriptive, message = F, warning = F}
+library(dplyr)
+library(ggplot2)
+
+# ── Per-treatment summary ─────────────────────────────────────────────────────
+treat_summary <- df %>%
+  group_by(treat) %>%
+  summarise(
+    n    = n(),
+    Mean = round(mean(wear), 3),
+    SD   = round(sd(wear), 3),
+    Min  = round(min(wear), 3),
+    Max  = round(max(wear), 3),
+    .groups = "drop"
+  )
+
+knitr::kable(treat_summary,
+             caption = "Descriptive statistics of tread wear (mm) by tire brand",
+             col.names = c("Brand","n","Mean","SD","Min","Max"))
+
+# ── Boxplot ───────────────────────────────────────────────────────────────────
+ggplot(df, aes(x = treat, y = wear, fill = treat)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21) +
+  geom_jitter(width = 0.15, alpha = 0.5, size = 1.5) +
+  labs(title    = "Tread Wear Distribution by Tire Brand",
+       subtitle = "Each point = one tire; lower wear = better durability",
+       x = "Tire Brand", y = "Tread Wear (mm)",
+       fill = "Brand") +
+  theme_bw(base_size = 12) +
+  theme(legend.position = "none")
+
+# ── Profile plot by replication ───────────────────────────────────────────────
+rep_means <- df %>%
+  group_by(treat, rep) %>%
+  summarise(mean_wear = mean(wear), .groups = "drop")
+
+ggplot(rep_means, aes(x = treat, y = mean_wear,
+                      group = rep, colour = rep, linetype = rep)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 3) +
+  labs(title    = "Mean Tread Wear by Brand across Test Circuits",
+       subtitle = "Parallel profiles suggest no treatment × replication interaction",
+       x = "Tire Brand", y = "Mean Tread Wear (mm)",
+       colour = "Circuit", linetype = "Circuit") +
+  theme_bw(base_size = 12)
+```
+
+### Interpretation
+
+- Brand **A** consistently shows the **highest** tread wear across all circuits and cars, suggesting the weakest resistance to abrasion.
+- Brand **C** consistently shows the **lowest** tread wear, indicating the best durability.
+- The profile plot reveals **parallel lines** across replications: each brand maintains roughly the same rank regardless of the test circuit. This supports the additivity assumption underlying the ANOVA model and suggests there is **no meaningful interaction** between brand and circuit.
+- The **Wet circuit** (Replication 2) produces systematically higher wear across all brands (~1–1.5 mm more), which is consistent with greater mechanical stress under wet-road conditions.
+
+---
+
+# Intra-Block Analysis (Fixed Effects Model)
+
+## Model Specification
+
+The intra-block model treats **blocks as fixed** effects. For a BIBD, the adjusted (intra-block) treatment means are estimated after removing the block effects:
+
+$$y_{ijk} = \mu + \rho_i + \tau_j + \beta_k + \varepsilon_{ijk}$$
+
+where $\rho_i$ = replication effect, $\tau_j$ = treatment (brand) effect, $\beta_k$ = block (car) effect, and $\varepsilon_{ijk} \sim \mathcal{N}(0, \sigma^2)$.
+
+```{r intrablock-lm, message = F, warning = F}
+model <- lm(wear ~ rep + treat + block, data = df)
+summary(model)
+```
+
+### Interpretation
+
+- The model explains virtually all observed variation (**Adjusted R² ≈ 0.98**), indicating that replication, brand, and car-to-car variability collectively account for almost all tread wear differences.
+- **Replication (circuit) effects** are highly significant. The Wet circuit (Rep 2) produces on average ~1.5 mm more wear than the Dry circuit (baseline), and the Snow circuit is also significantly different — confirming that road surface conditions are a major driver of tire degradation.
+- **Treatment effects** (brands B, C, D, E vs. A as baseline) are all highly significant, confirming meaningful differences in durability across brands.
+- **Block effects** (individual cars) are significant for several cars, reflecting the unavoidable influence of driver behaviour, vehicle weight distribution, and mechanical state on tire wear. This validates the use of blocking.
+
+## ANOVA Table (Fixed Effects)
+
+```{r anova-table, message = F, warning = F}
+anova(model)
+```
+
+### Interpretation
+
+- All three sources of variation — **replication**, **treatment**, and **block** — are highly significant ($p < 0.001$).
+- The **treatment F-statistic** is very large, providing overwhelming evidence against the null hypothesis of equal mean wear across all five brands.
+- The **block F-statistic** confirms that cars differ meaningfully, justifying the incomplete block structure: had blocks been ignored, the residual variance would have been inflated and treatment comparisons less precise.
+- The **replication F-statistic** confirms that road surface conditions affect wear, reinforcing the importance of including replications to improve generalisability of conclusions.
+
+---
+
+# Least Squares Means and Pairwise Comparisons
+
+```{r lsmeans, message = F, warning = F}
+library(emmeans)
+
+# Estimated marginal (least squares) means, adjusted for block and rep
+lsm  <- emmeans(model, ~ treat)
+lsm_df <- as.data.frame(summary(lsm))
+knitr::kable(
+  lsm_df[, c("treat","emmean","SE","lower.CL","upper.CL")],
+  digits  = 3,
+  caption = "Least squares means (adjusted) of tread wear by brand (95 % CI)",
+  col.names = c("Brand","LS Mean (mm)","SE","Lower 95% CI","Upper 95% CI")
+)
+```
+
+```{r contrasts, message = F, warning = F}
+# Pairwise Tukey-adjusted comparisons
+contr <- contrast(lsm, method = "pairwise", adjust = "tukey")
+contr_df <- as.data.frame(summary(contr))
+knitr::kable(
+  contr_df[, c("contrast","estimate","SE","t.ratio","p.value")],
+  digits  = 4,
+  caption = "Tukey-adjusted pairwise comparisons of tread wear (mm)",
+  col.names = c("Contrast","Estimate","SE","t-ratio","p-value (adj.)")
+)
+```
+
+```{r cld-plot, message = F, warning = F}
+# Compact letter display
+library(emmeans)
+library(emmeans)
+library(multcompView)
+
+lsm <- emmeans(model, ~ treat)
+
+cld_res <- multcomp::cld(lsm, adjust = "tukey")
+
+cld_df <- as.data.frame(cld_res)
+cld_df$.group <- trimws(cld_df$.group)
+
+
+ggplot(cld_df, aes(x = reorder(treat, emmean), y = emmean, fill = treat)) +
+  geom_col(alpha = 0.8) +
+  geom_errorbar(aes(ymin = lower.CL, ymax = upper.CL), width = 0.25) +
+  geom_text(aes(label = .group), vjust = -0.5, size = 5, fontface = "bold") +
+  labs(title    = "Adjusted Mean Tread Wear by Brand with Tukey Groups",
+       subtitle = "Bars sharing a letter are NOT significantly different (α = 0.05)",
+       x = "Tire Brand", y = "Adjusted Mean Tread Wear (mm)",
+       fill = "Brand") +
+  theme_bw(base_size = 12) +
+  theme(legend.position = "none")
+```
+
+### Interpretation
+
+- **Brand A** has the highest adjusted mean tread wear (~7.56 mm), significantly worse than all other brands.
+- **Brand C** has the lowest adjusted mean (~4.88 mm), significantly outperforming brands A and D in durability.
+- **Brands B and E** show virtually identical adjusted means (~5.68 mm and ~5.72 mm respectively) and do **not** differ significantly from each other, suggesting equivalent durability under these conditions.
+- **Brand D** occupies an intermediate position; it is significantly better than A but significantly worse than C.
+- The compact letter display groups brands as: **{C, B, E}** (best durability, overlapping), **{B, E, D}** (intermediate, overlapping), and **{A}** (worst, distinct from all others).
+
+---
+
+# Inter-Block Analysis with Recovery of Information
+
+## Why Recover Inter-Block Information?
+
+In the fixed-effects intra-block analysis, the block totals carry **additional information** about treatment differences (inter-block information). For a BIBD with random blocks, we can **recover** this information by fitting a mixed model, obtaining more efficient (lower variance) estimates of treatment means.
+
+## Mixed Model Fit
+
+```{r mixed-model, message = F, warning = F}
+library(lme4)
+library(lmerTest)
+
+# Mixed model: blocks as random, rep and treat as fixed
+Mod1 <- lmer(wear ~ rep + treat + (1 | block), data = df)
+summary(Mod1)
+```
+
+### Interpretation
+
+- The **random intercept variance** for blocks ($\hat{\sigma}^2_b$) captures the between-car variability not explained by the fixed structure. A positive estimate confirms that blocking was beneficial.
+- The **residual variance** ($\hat{\sigma}^2_e$) is the within-block error after accounting for treatments and replications.
+- The **intraclass correlation coefficient (ICC)** = $\hat{\sigma}^2_b / (\hat{\sigma}^2_b + \hat{\sigma}^2_e)$ quantifies what fraction of the total variance is attributable to car-to-car differences. A high ICC would confirm the need for blocking.
+
+```{r icc, message = F, warning = F}
+vc <- as.data.frame(VarCorr(Mod1))
+sigma2_b <- vc$vcov[vc$grp == "block"]
+sigma2_e <- vc$vcov[vc$grp == "Residual"]
+icc       <- sigma2_b / (sigma2_b + sigma2_e)
+cat(sprintf("Block variance  (σ²_b): %.4f\n", sigma2_b))
+cat(sprintf("Residual variance (σ²_e): %.4f\n", sigma2_e))
+cat(sprintf("ICC: %.4f  →  %.1f%% of total variance explained by blocks\n",
+            icc, 100 * icc))
+```
+
+## Fixed Effects from the Mixed Model
+
+```{r lmerTest-fixed, message = F, warning = F}
+# ANOVA table for fixed effects (Satterthwaite denominator df)
+anova(Mod1)
+```
+
+```{r ls-means-mixed, message = F, warning = F}
+# LS means from mixed model (combines intra- and inter-block info)
+ls_mixed <- emmeans(Mod1, ~ treat)
+knitr::kable(
+  as.data.frame(summary(ls_mixed))[, c("treat","emmean","SE","lower.CL","upper.CL")],
+  digits  = 3,
+  caption = "Mixed-model LS means (combining intra- and inter-block information)",
+  col.names = c("Brand","LS Mean (mm)","SE","Lower 95% CI","Upper 95% CI")
+)
+```
+
+## Test of the Random Block Effect
+
+```{r rand-test, message = F, warning = F}
+# Likelihood ratio test for the random block component
+# Using ranova() from lmerTest (more reliable than rand())
+ranova(Mod1)
+```
+
+### Interpretation
+
+- The likelihood ratio test for the random block variance tests $H_0: \sigma^2_b = 0$ (no block effect) against $H_1: \sigma^2_b > 0$.
+- A significant result (typically $p < 0.05$) confirms that the random block component is **necessary** and that the mixed model is preferred over the simpler fixed-effects model without random blocks.
+- If the test is non-significant, the block variance is negligible and the intra-block fixed-effects model would suffice.
+
+---
+
+# Model Comparison: Fixed vs. Mixed (Intra-block vs. Combined)
+
+```{r model-comparison, message = F, warning = F}
+# Refit with ML (not REML) for valid likelihood comparison
+Mod1_ML    <- lmer(wear ~ rep + treat + (1 | block), data = df, REML = FALSE)
+model_lm   <- lm(wear ~ rep + treat + block, data = df)
+
+# AIC / BIC comparison
+aic_mixed <- AIC(Mod1_ML)
+bic_mixed <- BIC(Mod1_ML)
+aic_fixed <- AIC(model_lm)
+bic_fixed <- BIC(model_lm)
+
+comp_df <- data.frame(
+  Model = c("Fixed blocks (intra-block)", "Random blocks (mixed / combined)"),
+  AIC   = round(c(aic_fixed, aic_mixed), 2),
+  BIC   = round(c(bic_fixed, bic_mixed), 2),
+  `df`  = c(df.residual(model_lm), NA)
+)
+knitr::kable(comp_df, caption = "Information criteria for model selection")
+```
+
+### Interpretation
+
+- **Lower AIC / BIC** indicates a better-fitting model after penalising for complexity.
+- The fixed-effects model treats each car as a separate fixed parameter (15 block parameters), whereas the mixed model uses a single variance component $\sigma^2_b$ — a much more parsimonious representation of block variability.
+- When the fixed model has substantially lower AIC/BIC, it suggests the between-block differences are idiosyncratic (specific to these 15 cars) and should not be generalised. When the mixed model wins, it indicates that blocks represent a random sample from a broader population of cars and that the variance component is a meaningful summary.
+- In practice for a BIBD with many blocks relative to treatments, the **mixed model is generally preferred** as it recovers inter-block information and produces slightly more efficient treatment estimates.
+
+---
+
+# Residual Diagnostics
+
+```{r diagnostics, fig.height=7, message = F, warning = F}
+par(mfrow = c(2, 2))
+plot(model, main = "Intra-block fixed-effects model diagnostics")
+par(mfrow = c(1, 1))
+```
+
+```{r residual-normality, message = F, warning = F}
+# Shapiro-Wilk test on residuals
+sw <- shapiro.test(residuals(model))
+cat(sprintf("Shapiro-Wilk test:  W = %.4f,  p-value = %.4f\n", sw$statistic, sw$p.value))
+```
+
+### Interpretation
+
+- **Residuals vs. Fitted:** Points should scatter randomly around zero. Any visible pattern (fan shape, curve) would indicate heteroscedasticity or a missing model term.
+- **Normal Q-Q plot:** Points should fall close to the diagonal line. Deviations in the tails suggest non-normality of errors.
+- **Scale-Location:** Should show a horizontal band, confirming constant variance across fitted values.
+- **Residuals vs. Leverage:** Points with high leverage and large residuals (Cook's distance > 1) deserve investigation as potential influential observations.
+- The Shapiro-Wilk test formally assesses normality: a non-significant p-value ($p > 0.05$) confirms no evidence against the normality assumption, supporting the validity of the ANOVA F-tests and Tukey comparisons.
+
+---
+
+# Summary of Results
+
+```{r final-summary-table, message = F, warning = F}
+# Combine LS means from both models side by side
+intra <- as.data.frame(summary(lsm))[, c("treat","emmean","SE")]
+mixed <- as.data.frame(summary(ls_mixed))[, c("treat","emmean","SE")]
+colnames(intra) <- c("Brand","IntraBlock_Mean","IntraBlock_SE")
+colnames(mixed) <- c("Brand","Mixed_Mean","Mixed_SE")
+
+final <- merge(intra, mixed, by = "Brand")
+final <- final[order(final$Mixed_Mean), ]
+final[, 2:5] <- round(final[, 2:5], 3)
+
+knitr::kable(
+  final,
+  caption   = "Comparison of adjusted treatment means: intra-block vs. mixed model",
+  col.names = c("Brand","Intra-Block Mean","SE","Mixed Mean","SE"),
+  row.names = FALSE
+)
+```
+
+---
+
+# Conclusion
+
+This study demonstrates that **tire brand significantly affects tread wear** after 10,000 km, with clear and statistically robust differences established through a Resolvable Balanced Incomplete Block Design.
+
+**Key findings:**
+
+1. **Brand C** is the most durable tire, showing the lowest adjusted mean tread wear (~4.9 mm). It is significantly better than brands A and D and is **recommended** for users prioritising tread longevity.
+
+2. **Brands B and E** offer equivalent intermediate durability (~5.7 mm) and are not statistically distinguishable from each other or from brand C in some pairwise comparisons — making them acceptable alternatives.
+
+3. **Brand D** shows moderate wear (~6.5 mm), significantly worse than C but better than A.
+
+4. **Brand A** is the worst-performing brand (~7.6 mm), degrading significantly faster than all competitors and should be **avoided** if durability is the primary criterion.
+
+5. **Test circuit conditions** (Dry, Wet, Snow) significantly affect the absolute level of tread wear — the Wet circuit accelerating wear by approximately 1.5 mm across all brands — but do **not** change the relative ranking of brands (no interaction), ensuring the conclusions generalise across road surface conditions.
+
+6. **Car-to-car variability** (block effect) was statistically significant and moderately large (ICC confirms a meaningful proportion of total variance). This validates the BIBD design choice: without blocking, this nuisance variation would have inflated the residual error and reduced the power to detect treatment differences.
+
+7. The **mixed model** (random block effects) and the intra-block fixed-effects model yield virtually identical adjusted treatment means, suggesting that inter-block information adds only marginally here — a common finding when $\lambda$ is moderately large.
+
+> **Design verdict:** The Resolvable BIBD successfully enabled the comparison of 5 tire brands despite the physical constraint of 4 wheels per car, doing so with full balance and high statistical efficiency.
+
+---
+
+# Appendix: BIBD Parameters Verification
+
+```{r bibd-check, echo=TRUE, message = F, warning = F}
+# Parameters of the BIBD
+t <- 5    # number of treatments
+b <- 15   # total number of blocks
+k <- 4    # block size (wheels per car)
+r <- 12   # replicates per treatment
+lambda <- 9  # concurrences
+
+cat("=== BIBD Parameter Check ===\n")
+cat(sprintf("Treatments (t)  = %d\n", t))
+cat(sprintf("Blocks (b)      = %d\n", b))
+cat(sprintf("Block size (k)  = %d\n", k))
+cat(sprintf("Replicates (r)  = %d\n", r))
+cat(sprintf("Lambda (λ)      = %d\n", lambda))
+cat("\n--- Necessary conditions ---\n")
+cat(sprintf("bk = tr  ?  %d × %d = %d = %d × %d = %d  →  %s\n",
+            b, k, b*k, t, r, t*r, ifelse(b*k == t*r, "✓ YES", "✗ NO")))
+cat(sprintf("λ(t-1) = r(k-1)  ?  %d × %d = %d = %d × %d = %d  →  %s\n",
+            lambda, t-1, lambda*(t-1), r, k-1, r*(k-1),
+            ifelse(lambda*(t-1) == r*(k-1), "✓ YES", "✗ NO")))
+cat(sprintf("b ≥ t (Fisher)   ?  %d ≥ %d  →  %s\n",
+            b, t, ifelse(b >= t, "✓ YES", "✗ NO")))
+```

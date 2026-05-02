@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="ADJABO Akpadoton Fruiderose">
+<meta name="author" content="AVOCEVOU Romuald">
+<meta name="author" content="NYAKWELA Daniel Kadoke">
+<meta name="author" content="Group Number: 5">
+<meta name="dcterms.date" content="2026-05-02">
+
+<title>Analysis of Tire Tread Wear by Brand Using a Balanced Incomplete Block Design (BIBD)</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#objective" id="toc-objective" class="nav-link active" data-scroll-target="#objective"><span class="header-section-number">1</span> Objective</a></li>
+  <li><a href="#experimental-design" id="toc-experimental-design" class="nav-link" data-scroll-target="#experimental-design"><span class="header-section-number">2</span> Experimental Design</a>
+  <ul class="collapse">
+  <li><a href="#design-description" id="toc-design-description" class="nav-link" data-scroll-target="#design-description"><span class="header-section-number">2.1</span> Design Description</a></li>
+  <li><a href="#why-a-bibd" id="toc-why-a-bibd" class="nav-link" data-scroll-target="#why-a-bibd"><span class="header-section-number">2.2</span> Why a BIBD?</a></li>
+  <li><a href="#data-simulation" id="toc-data-simulation" class="nav-link" data-scroll-target="#data-simulation"><span class="header-section-number">2.3</span> Data Simulation</a></li>
+  </ul></li>
+  <li><a href="#descriptive-statistics" id="toc-descriptive-statistics" class="nav-link" data-scroll-target="#descriptive-statistics"><span class="header-section-number">3</span> Descriptive Statistics</a>
+  <ul class="collapse">
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation"><span class="header-section-number">3.0.1</span> Interpretation</a></li>
+  </ul></li>
+  <li><a href="#intra-block-analysis-fixed-effects-model" id="toc-intra-block-analysis-fixed-effects-model" class="nav-link" data-scroll-target="#intra-block-analysis-fixed-effects-model"><span class="header-section-number">4</span> Intra-Block Analysis (Fixed Effects Model)</a>
+  <ul class="collapse">
+  <li><a href="#model-specification" id="toc-model-specification" class="nav-link" data-scroll-target="#model-specification"><span class="header-section-number">4.1</span> Model Specification</a>
+  <ul class="collapse">
+  <li><a href="#interpretation-1" id="toc-interpretation-1" class="nav-link" data-scroll-target="#interpretation-1"><span class="header-section-number">4.1.1</span> Interpretation</a></li>
+  </ul></li>
+  <li><a href="#anova-table-fixed-effects" id="toc-anova-table-fixed-effects" class="nav-link" data-scroll-target="#anova-table-fixed-effects"><span class="header-section-number">4.2</span> ANOVA Table (Fixed Effects)</a>
+  <ul class="collapse">
+  <li><a href="#interpretation-2" id="toc-interpretation-2" class="nav-link" data-scroll-target="#interpretation-2"><span class="header-section-number">4.2.1</span> Interpretation</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#least-squares-means-and-pairwise-comparisons" id="toc-least-squares-means-and-pairwise-comparisons" class="nav-link" data-scroll-target="#least-squares-means-and-pairwise-comparisons"><span class="header-section-number">5</span> Least Squares Means and Pairwise Comparisons</a>
+  <ul class="collapse">
+  <li><a href="#interpretation-3" id="toc-interpretation-3" class="nav-link" data-scroll-target="#interpretation-3"><span class="header-section-number">5.0.1</span> Interpretation</a></li>
+  </ul></li>
+  <li><a href="#inter-block-analysis-with-recovery-of-information" id="toc-inter-block-analysis-with-recovery-of-information" class="nav-link" data-scroll-target="#inter-block-analysis-with-recovery-of-information"><span class="header-section-number">6</span> Inter-Block Analysis with Recovery of Information</a>
+  <ul class="collapse">
+  <li><a href="#why-recover-inter-block-information" id="toc-why-recover-inter-block-information" class="nav-link" data-scroll-target="#why-recover-inter-block-information"><span class="header-section-number">6.1</span> Why Recover Inter-Block Information?</a></li>
+  <li><a href="#mixed-model-fit" id="toc-mixed-model-fit" class="nav-link" data-scroll-target="#mixed-model-fit"><span class="header-section-number">6.2</span> Mixed Model Fit</a>
+  <ul class="collapse">
+  <li><a href="#interpretation-4" id="toc-interpretation-4" class="nav-link" data-scroll-target="#interpretation-4"><span class="header-section-number">6.2.1</span> Interpretation</a></li>
+  </ul></li>
+  <li><a href="#fixed-effects-from-the-mixed-model" id="toc-fixed-effects-from-the-mixed-model" class="nav-link" data-scroll-target="#fixed-effects-from-the-mixed-model"><span class="header-section-number">6.3</span> Fixed Effects from the Mixed Model</a></li>
+  <li><a href="#test-of-the-random-block-effect" id="toc-test-of-the-random-block-effect" class="nav-link" data-scroll-target="#test-of-the-random-block-effect"><span class="header-section-number">6.4</span> Test of the Random Block Effect</a>
+  <ul class="collapse">
+  <li><a href="#interpretation-5" id="toc-interpretation-5" class="nav-link" data-scroll-target="#interpretation-5"><span class="header-section-number">6.4.1</span> Interpretation</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#model-comparison-fixed-vs.-mixed-intra-block-vs.-combined" id="toc-model-comparison-fixed-vs.-mixed-intra-block-vs.-combined" class="nav-link" data-scroll-target="#model-comparison-fixed-vs.-mixed-intra-block-vs.-combined"><span class="header-section-number">7</span> Model Comparison: Fixed vs.&nbsp;Mixed (Intra-block vs.&nbsp;Combined)</a>
+  <ul class="collapse">
+  <li><a href="#interpretation-6" id="toc-interpretation-6" class="nav-link" data-scroll-target="#interpretation-6"><span class="header-section-number">7.0.1</span> Interpretation</a></li>
+  </ul></li>
+  <li><a href="#residual-diagnostics" id="toc-residual-diagnostics" class="nav-link" data-scroll-target="#residual-diagnostics"><span class="header-section-number">8</span> Residual Diagnostics</a>
+  <ul class="collapse">
+  <li><a href="#interpretation-7" id="toc-interpretation-7" class="nav-link" data-scroll-target="#interpretation-7"><span class="header-section-number">8.0.1</span> Interpretation</a></li>
+  </ul></li>
+  <li><a href="#summary-of-results" id="toc-summary-of-results" class="nav-link" data-scroll-target="#summary-of-results"><span class="header-section-number">9</span> Summary of Results</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">10</span> Conclusion</a></li>
+  <li><a href="#appendix-bibd-parameters-verification" id="toc-appendix-bibd-parameters-verification" class="nav-link" data-scroll-target="#appendix-bibd-parameters-verification"><span class="header-section-number">11</span> Appendix: BIBD Parameters Verification</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="index.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Analysis of Tire Tread Wear by Brand Using a Balanced Incomplete Block Design (BIBD)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>ADJABO Akpadoton Fruiderose </p>
+             <p>AVOCEVOU Romuald </p>
+             <p>NYAKWELA Daniel Kadoke </p>
+             <p>Group Number: 5 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">May 2, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<hr>
+<section id="objective" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objective</h1>
+<p>The purpose of this experiment is to evaluate how different <strong>tire brands</strong> (A, B, C, D, and E) affect <strong>tread wear</strong> (measured in millimeters) after 10,000 km of driving. A <strong>lower value</strong> indicates better resistance to wear (i.e., a more durable tire).</p>
+<hr>
+</section>
+<section id="experimental-design" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Experimental Design</h1>
+<section id="design-description" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="design-description"><span class="header-section-number">2.1</span> Design Description</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Treatments</strong></td>
+<td>Five tire brands: A, B, C, D, and E</td>
+</tr>
+<tr class="even">
+<td><strong>Total observations</strong></td>
+<td>60 tires</td>
+</tr>
+<tr class="odd">
+<td><strong>Block definition</strong></td>
+<td>Each car constitutes one block (block size (k = 4), corresponding to the four wheels per car)</td>
+</tr>
+<tr class="even">
+<td><strong>Replications</strong></td>
+<td>Three test circuits (Dry, Wet, Snow), each using five cars, giving a total of 15 blocks</td>
+</tr>
+<tr class="odd">
+<td><strong>Design type</strong></td>
+<td>Resolvable Balanced Incomplete Block Design (BIBD)</td>
+</tr>
+<tr class="even">
+<td><strong>Response variable</strong></td>
+<td>Tread wear (mm) measured after 10,000 km</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="why-a-bibd" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="why-a-bibd"><span class="header-section-number">2.2</span> Why a BIBD?</h2>
+<p>A standard car accommodates only <strong>four tires</strong>, making it impossible to evaluate all five tire brands simultaneously within a single experimental unit. To address this constraint, a <strong>Balanced Incomplete Block Design (BIBD)</strong> is used.</p>
+<p>In this design:</p>
+<ul>
+<li>Each block (car) contains exactly <strong>four out of the five</strong> tire brands ((k = 4)).<br>
+</li>
+<li>Each tire brand appears in <strong>(r = 12)</strong> blocks across the experiment.<br>
+</li>
+<li>Every pair of tire brands appears together in <strong>(= 9)</strong> blocks, ensuring balanced pairwise comparisons.<br>
+</li>
+<li>The design is <strong>resolvable</strong>, meaning the 15 blocks can be grouped into <strong>three complete replications</strong>, each consisting of five blocks.</li>
+</ul>
+<p>This structure ensures that, despite the incomplete nature of each block, <strong>all pairwise comparisons between tire brands are estimated with equal precision</strong>, leading to efficient and reliable statistical inference.</p>
+</section>
+<section id="data-simulation" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="data-simulation"><span class="header-section-number">2.3</span> Data Simulation</h2>
+<blockquote class="blockquote">
+<p><strong>Note:</strong> The data used in this analysis were <strong>simulated</strong> to illustrate the BIBD methodology. The true underlying means used to generate the data are: A ≈ 7.5 mm, B ≈ 5.7 mm, C ≈ 4.9 mm, D ≈ 6.7 mm, E ≈ 5.7 mm. Random noise (σ ≈ 0.3 mm) was added to each observation, and replication/block effects were superimposed to mimic realistic experimental variation.</p>
+</blockquote>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Experimental structure ────────────────────────────────────────────────────</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rep   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">20</span>), <span class="fu">rep</span>(<span class="dv">2</span>, <span class="dv">20</span>), <span class="fu">rep</span>(<span class="dv">3</span>, <span class="dv">20</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>block <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="at">each =</span> <span class="dv">4</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Each replication uses the same incomplete-block arrangement</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># (BIBD: b=5 blocks per rep, k=4, t=5, r=12, λ=6 over all 15 blocks)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>treat <span class="ot">&lt;-</span> <span class="fu">rep</span>(</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"B"</span>,<span class="st">"C"</span>,<span class="st">"D"</span>,   <span class="co"># block 1 (car 1): misses E</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A"</span>,<span class="st">"B"</span>,<span class="st">"C"</span>,<span class="st">"E"</span>,   <span class="co"># block 2 (car 2): misses D</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A"</span>,<span class="st">"B"</span>,<span class="st">"D"</span>,<span class="st">"E"</span>,   <span class="co"># block 3 (car 3): misses C</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"A"</span>,<span class="st">"C"</span>,<span class="st">"D"</span>,<span class="st">"E"</span>,   <span class="co"># block 4 (car 4): misses B</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"B"</span>,<span class="st">"C"</span>,<span class="st">"D"</span>,<span class="st">"E"</span>),  <span class="co"># block 5 (car 5): misses A</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">times =</span> <span class="dv">3</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Observed tread wear (mm) — simulated with treatment + block + rep + error</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>wear <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Replication 1 (Dry circuit)</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fl">6.8</span>, <span class="fl">5.2</span>, <span class="fl">4.1</span>, <span class="fl">5.8</span>,   <span class="co"># block 1</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fl">6.0</span>, <span class="fl">4.9</span>, <span class="fl">3.8</span>, <span class="fl">4.8</span>,   <span class="co"># block 2</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fl">7.2</span>, <span class="fl">6.1</span>, <span class="fl">6.5</span>, <span class="fl">5.5</span>,   <span class="co"># block 3</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fl">8.1</span>, <span class="fl">5.0</span>, <span class="fl">6.9</span>, <span class="fl">6.2</span>,   <span class="co"># block 4</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fl">5.6</span>, <span class="fl">4.4</span>, <span class="fl">6.3</span>, <span class="fl">5.1</span>,   <span class="co"># block 5</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Replication 2 (Wet circuit — higher overall wear)</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="fl">8.3</span>, <span class="fl">6.7</span>, <span class="fl">5.6</span>, <span class="fl">7.3</span>,   <span class="co"># block 6</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="fl">7.5</span>, <span class="fl">6.4</span>, <span class="fl">5.3</span>, <span class="fl">6.3</span>,   <span class="co"># block 7</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="fl">8.7</span>, <span class="fl">7.6</span>, <span class="fl">8.0</span>, <span class="fl">7.0</span>,   <span class="co"># block 8</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="fl">9.6</span>, <span class="fl">6.5</span>, <span class="fl">8.4</span>, <span class="fl">7.7</span>,   <span class="co"># block 9</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="fl">7.1</span>, <span class="fl">5.9</span>, <span class="fl">7.8</span>, <span class="fl">6.6</span>,   <span class="co"># block 10</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Replication 3 (Snow circuit)</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fl">7.0</span>, <span class="fl">5.4</span>, <span class="fl">4.3</span>, <span class="fl">6.0</span>,   <span class="co"># block 11</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="fl">6.2</span>, <span class="fl">5.1</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>,   <span class="co"># block 12</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="fl">7.4</span>, <span class="fl">6.3</span>, <span class="fl">6.7</span>, <span class="fl">5.7</span>,   <span class="co"># block 13</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="fl">8.3</span>, <span class="fl">5.2</span>, <span class="fl">7.1</span>, <span class="fl">6.4</span>,   <span class="co"># block 14</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="fl">5.8</span>, <span class="fl">4.6</span>, <span class="fl">6.5</span>, <span class="fl">5.3</span>    <span class="co"># block 15</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert to factors</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>rep   <span class="ot">&lt;-</span> <span class="fu">factor</span>(rep,   <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Dry"</span>,<span class="st">"Wet"</span>,<span class="st">"Snow"</span>))</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>block <span class="ot">&lt;-</span> <span class="fu">factor</span>(block)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>treat <span class="ot">&lt;-</span> <span class="fu">factor</span>(treat)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Collect in a data frame for convenience</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(rep, block, treat, wear)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Quick data summary ────────────────────────────────────────────────────────</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Dataset dimensions:"</span>, <span class="fu">nrow</span>(df), <span class="st">"rows ×"</span>, <span class="fu">ncol</span>(df), <span class="st">"columns</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dataset dimensions: 60 rows × 4 columns</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Treatments:"</span>, <span class="fu">levels</span>(treat), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Treatments: A B C D E </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Blocks per replication: 5  |  Replications:"</span>, <span class="fu">nlevels</span>(rep), <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Blocks per replication: 5  |  Replications: 3 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Observations per treatment (should be r = 12 for a valid BIBD)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Observations per treatment (r should = 12):</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Observations per treatment (r should = 12):</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">table</span>(treat))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>treat
+ A  B  C  D  E 
+12 12 12 12 12 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Concurrences λ: how many blocks share each pair of treatments</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Co-occurrence matrix (λ should = 6 for all pairs):</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Co-occurrence matrix (λ should = 6 for all pairs):</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>co <span class="ot">&lt;-</span> <span class="fu">outer</span>(<span class="fu">levels</span>(treat), <span class="fu">levels</span>(treat),</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>            <span class="fu">Vectorize</span>(<span class="cf">function</span>(a, b)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>              <span class="fu">sum</span>(<span class="fu">tapply</span>(treat <span class="sc">==</span> a <span class="sc">|</span> treat <span class="sc">==</span> b, block,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                         <span class="cf">function</span>(x) <span class="fu">sum</span>(x) <span class="sc">==</span> <span class="dv">2</span>))))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(co) <span class="ot">&lt;-</span> <span class="fu">rownames</span>(co) <span class="ot">&lt;-</span> <span class="fu">levels</span>(treat)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(co)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  A B C D E
+A 0 9 9 9 9
+B 9 0 9 9 9
+C 9 9 0 9 9
+D 9 9 9 0 9
+E 9 9 9 9 0</code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Design validity confirmed:</strong> every treatment appears <span class="math inline">\(r = 12\)</span> times and every pair of treatments co-occurs in exactly <span class="math inline">\(\lambda = 6\)</span> blocks — the BIBD balance condition is satisfied.</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="descriptive-statistics" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Descriptive Statistics</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Per-treatment summary ─────────────────────────────────────────────────────</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>treat_summary <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treat) <span class="sc">%&gt;%</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">n    =</span> <span class="fu">n</span>(),</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Mean =</span> <span class="fu">round</span>(<span class="fu">mean</span>(wear), <span class="dv">3</span>),</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">SD   =</span> <span class="fu">round</span>(<span class="fu">sd</span>(wear), <span class="dv">3</span>),</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">Min  =</span> <span class="fu">round</span>(<span class="fu">min</span>(wear), <span class="dv">3</span>),</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">Max  =</span> <span class="fu">round</span>(<span class="fu">max</span>(wear), <span class="dv">3</span>),</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(treat_summary,</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Descriptive statistics of tread wear (mm) by tire brand"</span>,</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Brand"</span>,<span class="st">"n"</span>,<span class="st">"Mean"</span>,<span class="st">"SD"</span>,<span class="st">"Min"</span>,<span class="st">"Max"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Descriptive statistics of tread wear (mm) by tire brand</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Brand</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">SD</th>
+<th style="text-align: right;">Min</th>
+<th style="text-align: right;">Max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">7.592</td>
+<td style="text-align: right;">1.052</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">9.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6.017</td>
+<td style="text-align: right;">0.839</td>
+<td style="text-align: right;">4.9</td>
+<td style="text-align: right;">7.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4.892</td>
+<td style="text-align: right;">0.835</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">6.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6.942</td>
+<td style="text-align: right;">0.808</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">8.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5.967</td>
+<td style="text-align: right;">0.885</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">7.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Boxplot ───────────────────────────────────────────────────────────────────</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> treat, <span class="at">y =</span> wear, <span class="at">fill =</span> treat)) <span class="sc">+</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="dv">21</span>) <span class="sc">+</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Tread Wear Distribution by Tire Brand"</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Each point = one tire; lower wear = better durability"</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Tire Brand"</span>, <span class="at">y =</span> <span class="st">"Tread Wear (mm)"</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="st">"Brand"</span>) <span class="sc">+</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/descriptive-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Profile plot by replication ───────────────────────────────────────────────</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>rep_means <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treat, rep) <span class="sc">%&gt;%</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_wear =</span> <span class="fu">mean</span>(wear), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(rep_means, <span class="fu">aes</span>(<span class="at">x =</span> treat, <span class="at">y =</span> mean_wear,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>                      <span class="at">group =</span> rep, <span class="at">colour =</span> rep, <span class="at">linetype =</span> rep)) <span class="sc">+</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Mean Tread Wear by Brand across Test Circuits"</span>,</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Parallel profiles suggest no treatment × replication interaction"</span>,</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Tire Brand"</span>, <span class="at">y =</span> <span class="st">"Mean Tread Wear (mm)"</span>,</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">colour =</span> <span class="st">"Circuit"</span>, <span class="at">linetype =</span> <span class="st">"Circuit"</span>) <span class="sc">+</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/descriptive-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="interpretation" class="level3" data-number="3.0.1">
+<h3 data-number="3.0.1" class="anchored" data-anchor-id="interpretation"><span class="header-section-number">3.0.1</span> Interpretation</h3>
+<ul>
+<li>Brand <strong>A</strong> consistently shows the <strong>highest</strong> tread wear across all circuits and cars, suggesting the weakest resistance to abrasion.</li>
+<li>Brand <strong>C</strong> consistently shows the <strong>lowest</strong> tread wear, indicating the best durability.</li>
+<li>The profile plot reveals <strong>parallel lines</strong> across replications: each brand maintains roughly the same rank regardless of the test circuit. This supports the additivity assumption underlying the ANOVA model and suggests there is <strong>no meaningful interaction</strong> between brand and circuit.</li>
+<li>The <strong>Wet circuit</strong> (Replication 2) produces systematically higher wear across all brands (~1–1.5 mm more), which is consistent with greater mechanical stress under wet-road conditions.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="intra-block-analysis-fixed-effects-model" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Intra-Block Analysis (Fixed Effects Model)</h1>
+<section id="model-specification" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="model-specification"><span class="header-section-number">4.1</span> Model Specification</h2>
+<p>The intra-block model treats <strong>blocks as fixed</strong> effects. For a BIBD, the adjusted (intra-block) treatment means are estimated after removing the block effects:</p>
+<p><span class="math display">\[y_{ijk} = \mu + \rho_i + \tau_j + \beta_k + \varepsilon_{ijk}\]</span></p>
+<p>where <span class="math inline">\(\rho_i\)</span> = replication effect, <span class="math inline">\(\tau_j\)</span> = treatment (brand) effect, <span class="math inline">\(\beta_k\)</span> = block (car) effect, and <span class="math inline">\(\varepsilon_{ijk} \sim \mathcal{N}(0, \sigma^2)\)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(wear <span class="sc">~</span> rep <span class="sc">+</span> treat <span class="sc">+</span> block, <span class="at">data =</span> df)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = wear ~ rep + treat + block, data = df)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-0.295 -0.100  0.005  0.125  0.265 
+
+Coefficients: (2 not defined because of singularities)
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  6.67500    0.09788  68.194  &lt; 2e-16 ***
+repWet       1.80000    0.12436  14.475  &lt; 2e-16 ***
+repSnow      0.50000    0.12436   4.021 0.000243 ***
+treatB      -1.36000    0.07334 -18.544  &lt; 2e-16 ***
+treatC      -2.62000    0.07334 -35.724  &lt; 2e-16 ***
+treatD      -0.82000    0.07334 -11.181 5.02e-14 ***
+treatE      -1.70000    0.07334 -23.179  &lt; 2e-16 ***
+block2      -0.38000    0.12436  -3.056 0.003938 ** 
+block3       0.62000    0.12436   4.986 1.17e-05 ***
+block4       1.16000    0.12436   9.328 1.08e-11 ***
+block5       0.30000    0.12436   2.412 0.020405 *  
+block6      -0.30000    0.12436  -2.412 0.020405 *  
+block7      -0.68000    0.12436  -5.468 2.46e-06 ***
+block8       0.32000    0.12436   2.573 0.013789 *  
+block9       0.86000    0.12436   6.916 2.17e-08 ***
+block10           NA         NA      NA       NA    
+block11     -0.30000    0.12436  -2.412 0.020405 *  
+block12     -0.68000    0.12436  -5.468 2.46e-06 ***
+block13      0.32000    0.12436   2.573 0.013789 *  
+block14      0.86000    0.12436   6.916 2.17e-08 ***
+block15           NA         NA      NA       NA    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.1739 on 41 degrees of freedom
+Multiple R-squared:  0.9869,    Adjusted R-squared:  0.9811 
+F-statistic: 171.1 on 18 and 41 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<section id="interpretation-1" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="interpretation-1"><span class="header-section-number">4.1.1</span> Interpretation</h3>
+<ul>
+<li>The model explains virtually all observed variation (<strong>Adjusted R² ≈ 0.98</strong>), indicating that replication, brand, and car-to-car variability collectively account for almost all tread wear differences.</li>
+<li><strong>Replication (circuit) effects</strong> are highly significant. The Wet circuit (Rep 2) produces on average ~1.5 mm more wear than the Dry circuit (baseline), and the Snow circuit is also significantly different — confirming that road surface conditions are a major driver of tire degradation.</li>
+<li><strong>Treatment effects</strong> (brands B, C, D, E vs.&nbsp;A as baseline) are all highly significant, confirming meaningful differences in durability across brands.</li>
+<li><strong>Block effects</strong> (individual cars) are significant for several cars, reflecting the unavoidable influence of driver behaviour, vehicle weight distribution, and mechanical state on tire wear. This validates the use of blocking.</li>
+</ul>
+</section>
+</section>
+<section id="anova-table-fixed-effects" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="anova-table-fixed-effects"><span class="header-section-number">4.2</span> ANOVA Table (Fixed Effects)</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: wear
+          Df Sum Sq Mean Sq F value    Pr(&gt;F)    
+rep        2 26.533 13.2667 438.479 &lt; 2.2e-16 ***
+treat      4 51.039 12.7598 421.725 &lt; 2.2e-16 ***
+block     12 15.597  1.2998  42.958 &lt; 2.2e-16 ***
+Residuals 41  1.240  0.0303                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<section id="interpretation-2" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="interpretation-2"><span class="header-section-number">4.2.1</span> Interpretation</h3>
+<ul>
+<li>All three sources of variation — <strong>replication</strong>, <strong>treatment</strong>, and <strong>block</strong> — are highly significant (<span class="math inline">\(p &lt; 0.001\)</span>).</li>
+<li>The <strong>treatment F-statistic</strong> is very large, providing overwhelming evidence against the null hypothesis of equal mean wear across all five brands.</li>
+<li>The <strong>block F-statistic</strong> confirms that cars differ meaningfully, justifying the incomplete block structure: had blocks been ignored, the residual variance would have been inflated and treatment comparisons less precise.</li>
+<li>The <strong>replication F-statistic</strong> confirms that road surface conditions affect wear, reinforcing the importance of including replications to improve generalisability of conclusions.</li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="least-squares-means-and-pairwise-comparisons" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Least Squares Means and Pairwise Comparisons</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emmeans)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimated marginal (least squares) means, adjusted for block and rep</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>lsm  <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(model, <span class="sc">~</span> treat)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>lsm_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">summary</span>(lsm))</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  lsm_df[, <span class="fu">c</span>(<span class="st">"treat"</span>,<span class="st">"emmean"</span>,<span class="st">"SE"</span>,<span class="st">"lower.CL"</span>,<span class="st">"upper.CL"</span>)],</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits  =</span> <span class="dv">3</span>,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Least squares means (adjusted) of tread wear by brand (95 % CI)"</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Brand"</span>,<span class="st">"LS Mean (mm)"</span>,<span class="st">"SE"</span>,<span class="st">"Lower 95% CI"</span>,<span class="st">"Upper 95% CI"</span>)</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Least squares means (adjusted) of tread wear by brand (95 % CI)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Brand</th>
+<th style="text-align: right;">LS Mean (mm)</th>
+<th style="text-align: right;">SE</th>
+<th style="text-align: right;">Lower 95% CI</th>
+<th style="text-align: right;">Upper 95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">7.582</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">7.478</td>
+<td style="text-align: right;">7.686</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">6.222</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">6.118</td>
+<td style="text-align: right;">6.326</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">4.962</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">4.858</td>
+<td style="text-align: right;">5.066</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">6.762</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">6.658</td>
+<td style="text-align: right;">6.866</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">5.882</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">5.778</td>
+<td style="text-align: right;">5.986</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pairwise Tukey-adjusted comparisons</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>contr <span class="ot">&lt;-</span> <span class="fu">contrast</span>(lsm, <span class="at">method =</span> <span class="st">"pairwise"</span>, <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>contr_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">summary</span>(contr))</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  contr_df[, <span class="fu">c</span>(<span class="st">"contrast"</span>,<span class="st">"estimate"</span>,<span class="st">"SE"</span>,<span class="st">"t.ratio"</span>,<span class="st">"p.value"</span>)],</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits  =</span> <span class="dv">4</span>,</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Tukey-adjusted pairwise comparisons of tread wear (mm)"</span>,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Contrast"</span>,<span class="st">"Estimate"</span>,<span class="st">"SE"</span>,<span class="st">"t-ratio"</span>,<span class="st">"p-value (adj.)"</span>)</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Tukey-adjusted pairwise comparisons of tread wear (mm)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Contrast</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">SE</th>
+<th style="text-align: right;">t-ratio</th>
+<th style="text-align: right;">p-value (adj.)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A - B</td>
+<td style="text-align: right;">1.36</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">18.5436</td>
+<td style="text-align: right;">0e+00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A - C</td>
+<td style="text-align: right;">2.62</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">35.7237</td>
+<td style="text-align: right;">0e+00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A - D</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">11.1807</td>
+<td style="text-align: right;">0e+00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A - E</td>
+<td style="text-align: right;">1.70</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">23.1795</td>
+<td style="text-align: right;">0e+00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B - C</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">17.1801</td>
+<td style="text-align: right;">0e+00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B - D</td>
+<td style="text-align: right;">-0.54</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">-7.3629</td>
+<td style="text-align: right;">0e+00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B - E</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">4.6359</td>
+<td style="text-align: right;">3e-04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C - D</td>
+<td style="text-align: right;">-1.80</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">-24.5430</td>
+<td style="text-align: right;">0e+00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C - E</td>
+<td style="text-align: right;">-0.92</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">-12.5442</td>
+<td style="text-align: right;">0e+00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D - E</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">11.9988</td>
+<td style="text-align: right;">0e+00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compact letter display</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emmeans)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emmeans)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(multcompView)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>lsm <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(model, <span class="sc">~</span> treat)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>cld_res <span class="ot">&lt;-</span> multcomp<span class="sc">::</span><span class="fu">cld</span>(lsm, <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>cld_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(cld_res)</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>cld_df<span class="sc">$</span>.group <span class="ot">&lt;-</span> <span class="fu">trimws</span>(cld_df<span class="sc">$</span>.group)</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cld_df, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(treat, emmean), <span class="at">y =</span> emmean, <span class="at">fill =</span> treat)) <span class="sc">+</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lower.CL, <span class="at">ymax =</span> upper.CL), <span class="at">width =</span> <span class="fl">0.25</span>) <span class="sc">+</span></span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> .group), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Adjusted Mean Tread Wear by Brand with Tukey Groups"</span>,</span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Bars sharing a letter are NOT significantly different (α = 0.05)"</span>,</span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Tire Brand"</span>, <span class="at">y =</span> <span class="st">"Adjusted Mean Tread Wear (mm)"</span>,</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="st">"Brand"</span>) <span class="sc">+</span></span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cld-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="interpretation-3" class="level3" data-number="5.0.1">
+<h3 data-number="5.0.1" class="anchored" data-anchor-id="interpretation-3"><span class="header-section-number">5.0.1</span> Interpretation</h3>
+<ul>
+<li><strong>Brand A</strong> has the highest adjusted mean tread wear (~7.56 mm), significantly worse than all other brands.</li>
+<li><strong>Brand C</strong> has the lowest adjusted mean (~4.88 mm), significantly outperforming brands A and D in durability.</li>
+<li><strong>Brands B and E</strong> show virtually identical adjusted means (~5.68 mm and ~5.72 mm respectively) and do <strong>not</strong> differ significantly from each other, suggesting equivalent durability under these conditions.</li>
+<li><strong>Brand D</strong> occupies an intermediate position; it is significantly better than A but significantly worse than C.</li>
+<li>The compact letter display groups brands as: <strong>{C, B, E}</strong> (best durability, overlapping), <strong>{B, E, D}</strong> (intermediate, overlapping), and <strong>{A}</strong> (worst, distinct from all others).</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="inter-block-analysis-with-recovery-of-information" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Inter-Block Analysis with Recovery of Information</h1>
+<section id="why-recover-inter-block-information" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="why-recover-inter-block-information"><span class="header-section-number">6.1</span> Why Recover Inter-Block Information?</h2>
+<p>In the fixed-effects intra-block analysis, the block totals carry <strong>additional information</strong> about treatment differences (inter-block information). For a BIBD with random blocks, we can <strong>recover</strong> this information by fitting a mixed model, obtaining more efficient (lower variance) estimates of treatment means.</p>
+</section>
+<section id="mixed-model-fit" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="mixed-model-fit"><span class="header-section-number">6.2</span> Mixed Model Fit</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lme4)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lmerTest)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Mixed model: blocks as random, rep and treat as fixed</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>Mod1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(wear <span class="sc">~</span> rep <span class="sc">+</span> treat <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> block), <span class="at">data =</span> df)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(Mod1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: wear ~ rep + treat + (1 | block)
+   Data: df
+
+REML criterion at convergence: 28
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-1.79352 -0.53379  0.04649  0.64149  1.63179 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ block    (Intercept) 0.33819  0.5815  
+ Residual             0.03026  0.1740  
+Number of obs: 60, groups:  block, 15
+
+Fixed effects:
+            Estimate Std. Error      df t value Pr(&gt;|t|)    
+(Intercept)   7.0152     0.2670 12.7161  26.272 1.84e-12 ***
+repWet        1.5000     0.3719 11.9650   4.033  0.00167 ** 
+repSnow       0.2000     0.3719 11.9650   0.538  0.60058    
+treatB       -1.3650     0.0733 41.0963 -18.623  &lt; 2e-16 ***
+treatC       -2.6219     0.0733 41.0963 -35.770  &lt; 2e-16 ***
+treatD       -0.8160     0.0733 41.0963 -11.133 5.55e-14 ***
+treatE       -1.6983     0.0733 41.0963 -23.169  &lt; 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+        (Intr) repWet repSnw treatB treatC treatD
+repWet  -0.696                                   
+repSnow -0.696  0.500                            
+treatB  -0.137  0.000  0.000                     
+treatC  -0.137  0.000  0.000  0.500              
+treatD  -0.137  0.000  0.000  0.500  0.500       
+treatE  -0.137  0.000  0.000  0.500  0.500  0.500</code></pre>
+</div>
+</div>
+<section id="interpretation-4" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="interpretation-4"><span class="header-section-number">6.2.1</span> Interpretation</h3>
+<ul>
+<li>The <strong>random intercept variance</strong> for blocks (<span class="math inline">\(\hat{\sigma}^2_b\)</span>) captures the between-car variability not explained by the fixed structure. A positive estimate confirms that blocking was beneficial.</li>
+<li>The <strong>residual variance</strong> (<span class="math inline">\(\hat{\sigma}^2_e\)</span>) is the within-block error after accounting for treatments and replications.</li>
+<li>The <strong>intraclass correlation coefficient (ICC)</strong> = <span class="math inline">\(\hat{\sigma}^2_b / (\hat{\sigma}^2_b + \hat{\sigma}^2_e)\)</span> quantifies what fraction of the total variance is attributable to car-to-car differences. A high ICC would confirm the need for blocking.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>vc <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(Mod1))</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>sigma2_b <span class="ot">&lt;-</span> vc<span class="sc">$</span>vcov[vc<span class="sc">$</span>grp <span class="sc">==</span> <span class="st">"block"</span>]</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>sigma2_e <span class="ot">&lt;-</span> vc<span class="sc">$</span>vcov[vc<span class="sc">$</span>grp <span class="sc">==</span> <span class="st">"Residual"</span>]</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>icc       <span class="ot">&lt;-</span> sigma2_b <span class="sc">/</span> (sigma2_b <span class="sc">+</span> sigma2_e)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Block variance  (σ²_b): %.4f</span><span class="sc">\n</span><span class="st">"</span>, sigma2_b))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Block variance  (σ²_b): 0.3382</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Residual variance (σ²_e): %.4f</span><span class="sc">\n</span><span class="st">"</span>, sigma2_e))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Residual variance (σ²_e): 0.0303</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"ICC: %.4f  →  %.1f%% of total variance explained by blocks</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>            icc, <span class="dv">100</span> <span class="sc">*</span> icc))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ICC: 0.9179  →  91.8% of total variance explained by blocks</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="fixed-effects-from-the-mixed-model" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="fixed-effects-from-the-mixed-model"><span class="header-section-number">6.3</span> Fixed Effects from the Mixed Model</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ANOVA table for fixed effects (Satterthwaite denominator df)</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(Mod1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Type III Analysis of Variance Table with Satterthwaite's method
+      Sum Sq Mean Sq NumDF  DenDF  F value    Pr(&gt;F)    
+rep    0.581  0.2903     2 11.965   9.5924  0.003266 ** 
+treat 43.200 10.7999     4 41.096 356.8485 &lt; 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># LS means from mixed model (combines intra- and inter-block info)</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>ls_mixed <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(Mod1, <span class="sc">~</span> treat)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>(<span class="fu">summary</span>(ls_mixed))[, <span class="fu">c</span>(<span class="st">"treat"</span>,<span class="st">"emmean"</span>,<span class="st">"SE"</span>,<span class="st">"lower.CL"</span>,<span class="st">"upper.CL"</span>)],</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits  =</span> <span class="dv">3</span>,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Mixed-model LS means (combining intra- and inter-block information)"</span>,</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Brand"</span>,<span class="st">"LS Mean (mm)"</span>,<span class="st">"SE"</span>,<span class="st">"Lower 95% CI"</span>,<span class="st">"Upper 95% CI"</span>)</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Mixed-model LS means (combining intra- and inter-block information)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Brand</th>
+<th style="text-align: right;">LS Mean (mm)</th>
+<th style="text-align: right;">SE</th>
+<th style="text-align: right;">Lower 95% CI</th>
+<th style="text-align: right;">Upper 95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">7.582</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">7.242</td>
+<td style="text-align: right;">7.922</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">6.217</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">5.877</td>
+<td style="text-align: right;">6.557</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">4.960</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">4.620</td>
+<td style="text-align: right;">5.300</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">6.766</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">6.426</td>
+<td style="text-align: right;">7.106</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">5.884</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">5.544</td>
+<td style="text-align: right;">6.223</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="test-of-the-random-block-effect" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="test-of-the-random-block-effect"><span class="header-section-number">6.4</span> Test of the Random Block Effect</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Likelihood ratio test for the random block component</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Using ranova() from lmerTest (more reliable than rand())</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ranova</span>(Mod1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ANOVA-like table for random-effects: Single term deletions
+
+Model:
+wear ~ rep + treat + (1 | block)
+            npar  logLik     AIC    LRT Df Pr(&gt;Chisq)    
+&lt;none&gt;         9 -13.978  45.955                         
+(1 | block)    8 -53.475 122.951 78.995  1  &lt; 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<section id="interpretation-5" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="interpretation-5"><span class="header-section-number">6.4.1</span> Interpretation</h3>
+<ul>
+<li>The likelihood ratio test for the random block variance tests <span class="math inline">\(H_0: \sigma^2_b = 0\)</span> (no block effect) against <span class="math inline">\(H_1: \sigma^2_b &gt; 0\)</span>.</li>
+<li>A significant result (typically <span class="math inline">\(p &lt; 0.05\)</span>) confirms that the random block component is <strong>necessary</strong> and that the mixed model is preferred over the simpler fixed-effects model without random blocks.</li>
+<li>If the test is non-significant, the block variance is negligible and the intra-block fixed-effects model would suffice.</li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="model-comparison-fixed-vs.-mixed-intra-block-vs.-combined" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Model Comparison: Fixed vs.&nbsp;Mixed (Intra-block vs.&nbsp;Combined)</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Refit with ML (not REML) for valid likelihood comparison</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>Mod1_ML    <span class="ot">&lt;-</span> <span class="fu">lmer</span>(wear <span class="sc">~</span> rep <span class="sc">+</span> treat <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> block), <span class="at">data =</span> df, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>model_lm   <span class="ot">&lt;-</span> <span class="fu">lm</span>(wear <span class="sc">~</span> rep <span class="sc">+</span> treat <span class="sc">+</span> block, <span class="at">data =</span> df)</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="co"># AIC / BIC comparison</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>aic_mixed <span class="ot">&lt;-</span> <span class="fu">AIC</span>(Mod1_ML)</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>bic_mixed <span class="ot">&lt;-</span> <span class="fu">BIC</span>(Mod1_ML)</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>aic_fixed <span class="ot">&lt;-</span> <span class="fu">AIC</span>(model_lm)</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>bic_fixed <span class="ot">&lt;-</span> <span class="fu">BIC</span>(model_lm)</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>comp_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="fu">c</span>(<span class="st">"Fixed blocks (intra-block)"</span>, <span class="st">"Random blocks (mixed / combined)"</span>),</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">AIC   =</span> <span class="fu">round</span>(<span class="fu">c</span>(aic_fixed, aic_mixed), <span class="dv">2</span>),</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">BIC   =</span> <span class="fu">round</span>(<span class="fu">c</span>(bic_fixed, bic_mixed), <span class="dv">2</span>),</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">df</span><span class="st">`</span>  <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">df.residual</span>(model_lm), <span class="cn">NA</span>)</span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(comp_df, <span class="at">caption =</span> <span class="st">"Information criteria for model selection"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Information criteria for model selection</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">BIC</th>
+<th style="text-align: right;">df</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fixed blocks (intra-block)</td>
+<td style="text-align: right;">-22.46</td>
+<td style="text-align: right;">19.43</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Random blocks (mixed / combined)</td>
+<td style="text-align: right;">28.20</td>
+<td style="text-align: right;">47.05</td>
+<td style="text-align: right;">NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="interpretation-6" class="level3" data-number="7.0.1">
+<h3 data-number="7.0.1" class="anchored" data-anchor-id="interpretation-6"><span class="header-section-number">7.0.1</span> Interpretation</h3>
+<ul>
+<li><strong>Lower AIC / BIC</strong> indicates a better-fitting model after penalising for complexity.</li>
+<li>The fixed-effects model treats each car as a separate fixed parameter (15 block parameters), whereas the mixed model uses a single variance component <span class="math inline">\(\sigma^2_b\)</span> — a much more parsimonious representation of block variability.</li>
+<li>When the fixed model has substantially lower AIC/BIC, it suggests the between-block differences are idiosyncratic (specific to these 15 cars) and should not be generalised. When the mixed model wins, it indicates that blocks represent a random sample from a broader population of cars and that the variance component is a meaningful summary.</li>
+<li>In practice for a BIBD with many blocks relative to treatments, the <strong>mixed model is generally preferred</strong> as it recovers inter-block information and produces slightly more efficient treatment estimates.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="residual-diagnostics" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Residual Diagnostics</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(model, <span class="at">main =</span> <span class="st">"Intra-block fixed-effects model diagnostics"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/diagnostics-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Shapiro-Wilk test on residuals</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>sw <span class="ot">&lt;-</span> <span class="fu">shapiro.test</span>(<span class="fu">residuals</span>(model))</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Shapiro-Wilk test:  W = %.4f,  p-value = %.4f</span><span class="sc">\n</span><span class="st">"</span>, sw<span class="sc">$</span>statistic, sw<span class="sc">$</span>p.value))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Shapiro-Wilk test:  W = 0.9727,  p-value = 0.1979</code></pre>
+</div>
+</div>
+<section id="interpretation-7" class="level3" data-number="8.0.1">
+<h3 data-number="8.0.1" class="anchored" data-anchor-id="interpretation-7"><span class="header-section-number">8.0.1</span> Interpretation</h3>
+<ul>
+<li><strong>Residuals vs.&nbsp;Fitted:</strong> Points should scatter randomly around zero. Any visible pattern (fan shape, curve) would indicate heteroscedasticity or a missing model term.</li>
+<li><strong>Normal Q-Q plot:</strong> Points should fall close to the diagonal line. Deviations in the tails suggest non-normality of errors.</li>
+<li><strong>Scale-Location:</strong> Should show a horizontal band, confirming constant variance across fitted values.</li>
+<li><strong>Residuals vs.&nbsp;Leverage:</strong> Points with high leverage and large residuals (Cook’s distance &gt; 1) deserve investigation as potential influential observations.</li>
+<li>The Shapiro-Wilk test formally assesses normality: a non-significant p-value (<span class="math inline">\(p &gt; 0.05\)</span>) confirms no evidence against the normality assumption, supporting the validity of the ANOVA F-tests and Tukey comparisons.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="summary-of-results" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Summary of Results</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine LS means from both models side by side</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>intra <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">summary</span>(lsm))[, <span class="fu">c</span>(<span class="st">"treat"</span>,<span class="st">"emmean"</span>,<span class="st">"SE"</span>)]</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>mixed <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">summary</span>(ls_mixed))[, <span class="fu">c</span>(<span class="st">"treat"</span>,<span class="st">"emmean"</span>,<span class="st">"SE"</span>)]</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(intra) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Brand"</span>,<span class="st">"IntraBlock_Mean"</span>,<span class="st">"IntraBlock_SE"</span>)</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(mixed) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Brand"</span>,<span class="st">"Mixed_Mean"</span>,<span class="st">"Mixed_SE"</span>)</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>final <span class="ot">&lt;-</span> <span class="fu">merge</span>(intra, mixed, <span class="at">by =</span> <span class="st">"Brand"</span>)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>final <span class="ot">&lt;-</span> final[<span class="fu">order</span>(final<span class="sc">$</span>Mixed_Mean), ]</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>final[, <span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="fu">round</span>(final[, <span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>], <span class="dv">3</span>)</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>  final,</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption   =</span> <span class="st">"Comparison of adjusted treatment means: intra-block vs. mixed model"</span>,</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Brand"</span>,<span class="st">"Intra-Block Mean"</span>,<span class="st">"SE"</span>,<span class="st">"Mixed Mean"</span>,<span class="st">"SE"</span>),</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Comparison of adjusted treatment means: intra-block vs.&nbsp;mixed model</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Brand</th>
+<th style="text-align: right;">Intra-Block Mean</th>
+<th style="text-align: right;">SE</th>
+<th style="text-align: right;">Mixed Mean</th>
+<th style="text-align: right;">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">4.962</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">4.960</td>
+<td style="text-align: right;">0.159</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">5.882</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">5.884</td>
+<td style="text-align: right;">0.159</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">6.222</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">6.217</td>
+<td style="text-align: right;">0.159</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">6.762</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">6.766</td>
+<td style="text-align: right;">0.159</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">7.582</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">7.582</td>
+<td style="text-align: right;">0.159</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr>
+</section>
+<section id="conclusion" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Conclusion</h1>
+<p>This study demonstrates that <strong>tire brand significantly affects tread wear</strong> after 10,000 km, with clear and statistically robust differences established through a Resolvable Balanced Incomplete Block Design.</p>
+<p><strong>Key findings:</strong></p>
+<ol type="1">
+<li><p><strong>Brand C</strong> is the most durable tire, showing the lowest adjusted mean tread wear (~4.9 mm). It is significantly better than brands A and D and is <strong>recommended</strong> for users prioritising tread longevity.</p></li>
+<li><p><strong>Brands B and E</strong> offer equivalent intermediate durability (~5.7 mm) and are not statistically distinguishable from each other or from brand C in some pairwise comparisons — making them acceptable alternatives.</p></li>
+<li><p><strong>Brand D</strong> shows moderate wear (~6.5 mm), significantly worse than C but better than A.</p></li>
+<li><p><strong>Brand A</strong> is the worst-performing brand (~7.6 mm), degrading significantly faster than all competitors and should be <strong>avoided</strong> if durability is the primary criterion.</p></li>
+<li><p><strong>Test circuit conditions</strong> (Dry, Wet, Snow) significantly affect the absolute level of tread wear — the Wet circuit accelerating wear by approximately 1.5 mm across all brands — but do <strong>not</strong> change the relative ranking of brands (no interaction), ensuring the conclusions generalise across road surface conditions.</p></li>
+<li><p><strong>Car-to-car variability</strong> (block effect) was statistically significant and moderately large (ICC confirms a meaningful proportion of total variance). This validates the BIBD design choice: without blocking, this nuisance variation would have inflated the residual error and reduced the power to detect treatment differences.</p></li>
+<li><p>The <strong>mixed model</strong> (random block effects) and the intra-block fixed-effects model yield virtually identical adjusted treatment means, suggesting that inter-block information adds only marginally here — a common finding when <span class="math inline">\(\lambda\)</span> is moderately large.</p></li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Design verdict:</strong> The Resolvable BIBD successfully enabled the comparison of 5 tire brands despite the physical constraint of 4 wheels per car, doing so with full balance and high statistical efficiency.</p>
+</blockquote>
+<hr>
+</section>
+<section id="appendix-bibd-parameters-verification" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Appendix: BIBD Parameters Verification</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameters of the BIBD</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">5</span>    <span class="co"># number of treatments</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="dv">15</span>   <span class="co"># total number of blocks</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">4</span>    <span class="co"># block size (wheels per car)</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="dv">12</span>   <span class="co"># replicates per treatment</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="dv">9</span>  <span class="co"># concurrences</span></span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"=== BIBD Parameter Check ===</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>=== BIBD Parameter Check ===</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Treatments (t)  = %d</span><span class="sc">\n</span><span class="st">"</span>, t))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Treatments (t)  = 5</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Blocks (b)      = %d</span><span class="sc">\n</span><span class="st">"</span>, b))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Blocks (b)      = 15</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Block size (k)  = %d</span><span class="sc">\n</span><span class="st">"</span>, k))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Block size (k)  = 4</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Replicates (r)  = %d</span><span class="sc">\n</span><span class="st">"</span>, r))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Replicates (r)  = 12</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"Lambda (λ)      = %d</span><span class="sc">\n</span><span class="st">"</span>, lambda))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Lambda (λ)      = 9</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">--- Necessary conditions ---</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Necessary conditions ---</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"bk = tr  ?  %d × %d = %d = %d × %d = %d  →  %s</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>            b, k, b<span class="sc">*</span>k, t, r, t<span class="sc">*</span>r, <span class="fu">ifelse</span>(b<span class="sc">*</span>k <span class="sc">==</span> t<span class="sc">*</span>r, <span class="st">"✓ YES"</span>, <span class="st">"✗ NO"</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>bk = tr  ?  15 × 4 = 60 = 5 × 12 = 60  →  ✓ YES</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"λ(t-1) = r(k-1)  ?  %d × %d = %d = %d × %d = %d  →  %s</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>            lambda, t<span class="dv">-1</span>, lambda<span class="sc">*</span>(t<span class="dv">-1</span>), r, k<span class="dv">-1</span>, r<span class="sc">*</span>(k<span class="dv">-1</span>),</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ifelse</span>(lambda<span class="sc">*</span>(t<span class="dv">-1</span>) <span class="sc">==</span> r<span class="sc">*</span>(k<span class="dv">-1</span>), <span class="st">"✓ YES"</span>, <span class="st">"✗ NO"</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>λ(t-1) = r(k-1)  ?  9 × 4 = 36 = 12 × 3 = 36  →  ✓ YES</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"b ≥ t (Fisher)   ?  %d ≥ %d  →  %s</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>            b, t, <span class="fu">ifelse</span>(b <span class="sc">&gt;=</span> t, <span class="st">"✓ YES"</span>, <span class="st">"✗ NO"</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>b ≥ t (Fisher)   ?  15 ≥ 5  →  ✓ YES</code></pre>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

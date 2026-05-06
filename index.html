@@ -9,8 +9,8 @@
 <meta name="author" content="ADJABO Akpadoton Fruiderose">
 <meta name="author" content="AVOCEVOU Romuald">
 <meta name="author" content="NYAKWELA Daniel Kadoke">
-<meta name="author" content="Group Number: 5">
-<meta name="dcterms.date" content="2026-05-02">
+<meta name="author" content="Group Number: 10">
+<meta name="dcterms.date" content="2026-05-06">
 
 <title>Analysis of Tire Tread Wear by Brand Using a Balanced Incomplete Block Design (BIBD)</title>
 <style>
@@ -163,6 +163,18 @@ window.Quarto = {
   <li><a href="#summary-of-results" id="toc-summary-of-results" class="nav-link" data-scroll-target="#summary-of-results"><span class="header-section-number">9</span> Summary of Results</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">10</span> Conclusion</a></li>
   <li><a href="#appendix-bibd-parameters-verification" id="toc-appendix-bibd-parameters-verification" class="nav-link" data-scroll-target="#appendix-bibd-parameters-verification"><span class="header-section-number">11</span> Appendix: BIBD Parameters Verification</a></li>
+  <li><a href="#lattice-design" id="toc-lattice-design" class="nav-link" data-scroll-target="#lattice-design"><span class="header-section-number">12</span> Lattice design</a>
+  <ul class="collapse">
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">12.1</span> Introduction</a></li>
+  <li><a href="#full-statistical-model" id="toc-full-statistical-model" class="nav-link" data-scroll-target="#full-statistical-model"><span class="header-section-number">12.2</span> Full Statistical Model</a></li>
+  <li><a href="#create-the-design-structure" id="toc-create-the-design-structure" class="nav-link" data-scroll-target="#create-the-design-structure"><span class="header-section-number">12.3</span> Create the design structure</a></li>
+  <li><a href="#simulating-the-data" id="toc-simulating-the-data" class="nav-link" data-scroll-target="#simulating-the-data"><span class="header-section-number">12.4</span> simulating the data</a></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis"><span class="header-section-number">12.5</span> Analysis</a>
+  <ul class="collapse">
+  <li><a href="#compare-treatment-mean" id="toc-compare-treatment-mean" class="nav-link" data-scroll-target="#compare-treatment-mean"><span class="header-section-number">12.5.1</span> compare treatment mean</a></li>
+  </ul></li>
+  <li><a href="#conclusion-1" id="toc-conclusion-1" class="nav-link" data-scroll-target="#conclusion-1"><span class="header-section-number">12.6</span> Conclusion</a></li>
+  </ul></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="index.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
 </div>
@@ -185,14 +197,14 @@ window.Quarto = {
              <p>ADJABO Akpadoton Fruiderose </p>
              <p>AVOCEVOU Romuald </p>
              <p>NYAKWELA Daniel Kadoke </p>
-             <p>Group Number: 5 </p>
+             <p>Group Number: 10 </p>
           </div>
   </div>
     
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">May 2, 2026</p>
+      <p class="date">May 6, 2026</p>
     </div>
   </div>
   
@@ -1222,6 +1234,147 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <pre><code>b ≥ t (Fisher)   ?  15 ≥ 5  →  ✓ YES</code></pre>
 </div>
 </div>
+</section>
+<section id="lattice-design" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Lattice design</h1>
+<section id="introduction" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">12.1</span> Introduction</h2>
+<p>In agricultural experiments, researchers often need to compare a large number of crop varieties under field conditions that are not uniform. Variations in soil fertility, moisture, and other environmental factors can significantly affect the observed yield, making it difficult to obtain fair comparisons among varieties.</p>
+<p>A common approach to control such variability is the use of blocking techniques. However, when the number of varieties is large, it becomes impractical to include all treatments within a single block. In such cases, <strong>lattice designs</strong> provide an efficient alternative.</p>
+<p>A lattice design is a type of incomplete block design particularly suitable when the number of treatments is equal to ( v = k^2 ), where ( k ) is the block size. In this design, treatments are arranged into small, homogeneous blocks and systematically reallocated across multiple replications. This structure improves the precision of comparisons while maintaining manageable block sizes.</p>
+<p>In this practical, we consider an experiment involving <strong>9 rice varieties</strong> arranged in a <strong>simple lattice design with block size ( k = 3 )</strong> and <strong>two replications</strong>. The objective is to simulate yield data (in tons per hectare), explore the structure of the design, and perform statistical analysis using R.</p>
+<p>This exercise will help demonstrate how lattice designs handle field variability and improve the reliability of treatment comparisons in agricultural research.</p>
+</section>
+<section id="full-statistical-model" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="full-statistical-model"><span class="header-section-number">12.2</span> Full Statistical Model</h2>
+<p>In this lattice design experiment, the observed yield can be described using the following linear model:</p>
+<p>[ Y_{ijk} = + <em>i + </em>{j(i)} + <em>k + </em>{ijk} ]</p>
+<p>where (Y_{ijk}) represents the observed yield of the (k)-th rice variety in the (j)-th block of the (i)-th replication. The term () denotes the overall mean yield of all observations. The parameter (<em>i) represents the effect of the (i)-th replication, capturing differences between the two field layouts. The term (</em>{j(i)}) represents the effect of the (j)-th block within the (i)-th replication, accounting for variability in soil and environmental conditions within each replication. The parameter (<em>k) represents the effect of the (k)-th rice variety, which is the main factor of interest in the study. Finally, (</em>{ijk}) is the random error term assumed to follow a normal distribution with mean zero and constant variance.</p>
+<p>This model assumes that all effects are additive, errors are independent, and the variance is constant across all observations.</p>
+</section>
+<section id="create-the-design-structure" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="create-the-design-structure"><span class="header-section-number">12.3</span> Create the design structure</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Treatments</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>treatment <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"V1"</span>,<span class="st">"V2"</span>,<span class="st">"V3"</span>,</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"V4"</span>,<span class="st">"V5"</span>,<span class="st">"V6"</span>,</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"V7"</span>,<span class="st">"V8"</span>,<span class="st">"V9"</span>,</span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"V1"</span>,<span class="st">"V4"</span>,<span class="st">"V7"</span>,</span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"V2"</span>,<span class="st">"V5"</span>,<span class="st">"V8"</span>,</span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"V3"</span>,<span class="st">"V6"</span>,<span class="st">"V9"</span></span>
+<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb64-10"><a href="#cb64-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-11"><a href="#cb64-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Blocks</span></span>
+<span id="cb64-12"><a href="#cb64-12" aria-hidden="true" tabindex="-1"></a>block <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb64-13"><a href="#cb64-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="st">"B1"</span>,<span class="dv">3</span>), <span class="fu">rep</span>(<span class="st">"B2"</span>,<span class="dv">3</span>), <span class="fu">rep</span>(<span class="st">"B3"</span>,<span class="dv">3</span>),</span>
+<span id="cb64-14"><a href="#cb64-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="st">"B4"</span>,<span class="dv">3</span>), <span class="fu">rep</span>(<span class="st">"B5"</span>,<span class="dv">3</span>), <span class="fu">rep</span>(<span class="st">"B6"</span>,<span class="dv">3</span>)</span>
+<span id="cb64-15"><a href="#cb64-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb64-16"><a href="#cb64-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-17"><a href="#cb64-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Replications</span></span>
+<span id="cb64-18"><a href="#cb64-18" aria-hidden="true" tabindex="-1"></a>rep <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">9</span>), <span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">9</span>))</span>
+<span id="cb64-19"><a href="#cb64-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-20"><a href="#cb64-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine</span></span>
+<span id="cb64-21"><a href="#cb64-21" aria-hidden="true" tabindex="-1"></a>design <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(rep, block, treatment)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="simulating-the-data" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="simulating-the-data"><span class="header-section-number">12.4</span> simulating the data</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Treatment effects (true variety performance)</span></span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a>trt_effect <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">V1=</span><span class="dv">28</span>, <span class="at">V2=</span><span class="dv">30</span>, <span class="at">V3=</span><span class="dv">29</span>,</span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">V4=</span><span class="dv">31</span>, <span class="at">V5=</span><span class="dv">32</span>, <span class="at">V6=</span><span class="dv">30</span>,</span>
+<span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">V7=</span><span class="dv">27</span>, <span class="at">V8=</span><span class="dv">29</span>, <span class="at">V9=</span><span class="dv">31</span>)</span>
+<span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-8"><a href="#cb65-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Block effects (soil/environment)</span></span>
+<span id="cb65-9"><a href="#cb65-9" aria-hidden="true" tabindex="-1"></a>block_effect <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">B1=</span><span class="dv">1</span>, <span class="at">B2=</span><span class="sc">-</span><span class="dv">1</span>, <span class="at">B3=</span><span class="fl">0.5</span>,</span>
+<span id="cb65-10"><a href="#cb65-10" aria-hidden="true" tabindex="-1"></a>                  <span class="at">B4=</span><span class="sc">-</span><span class="fl">0.5</span>, <span class="at">B5=</span><span class="fl">1.2</span>, <span class="at">B6=</span><span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb65-11"><a href="#cb65-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-12"><a href="#cb65-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate yield</span></span>
+<span id="cb65-13"><a href="#cb65-13" aria-hidden="true" tabindex="-1"></a>design<span class="sc">$</span>yield <span class="ot">&lt;-</span> trt_effect[design<span class="sc">$</span>treatment] <span class="sc">+</span></span>
+<span id="cb65-14"><a href="#cb65-14" aria-hidden="true" tabindex="-1"></a>                block_effect[design<span class="sc">$</span>block] <span class="sc">+</span></span>
+<span id="cb65-15"><a href="#cb65-15" aria-hidden="true" tabindex="-1"></a>                <span class="fu">rnorm</span>(<span class="dv">18</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb65-16"><a href="#cb65-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-17"><a href="#cb65-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Round values</span></span>
+<span id="cb65-18"><a href="#cb65-18" aria-hidden="true" tabindex="-1"></a>design<span class="sc">$</span>yield <span class="ot">&lt;-</span> <span class="fu">round</span>(design<span class="sc">$</span>yield,<span class="dv">1</span>)</span>
+<span id="cb65-19"><a href="#cb65-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-20"><a href="#cb65-20" aria-hidden="true" tabindex="-1"></a><span class="co"># View data</span></span>
+<span id="cb65-21"><a href="#cb65-21" aria-hidden="true" tabindex="-1"></a>design</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   rep block treatment yield
+1    1    B1        V1  28.4
+2    1    B1        V2  30.8
+3    1    B1        V3  31.6
+4    1    B2        V4  30.1
+5    1    B2        V5  31.1
+6    1    B2        V6  30.7
+7    1    B3        V7  28.0
+8    1    B3        V8  28.2
+9    1    B3        V9  30.8
+10   2    B4        V1  27.1
+11   2    B4        V4  31.7
+12   2    B4        V7  26.9
+13   2    B5        V2  31.6
+14   2    B5        V5  33.3
+15   2    B5        V8  29.6
+16   2    B6        V3  29.8
+17   2    B6        V6  29.5
+18   2    B6        V9  28.0</code></pre>
+</div>
+</div>
+</section>
+<section id="analysis" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="analysis"><span class="header-section-number">12.5</span> Analysis</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert to factors</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>design<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(design<span class="sc">$</span>rep)</span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>design<span class="sc">$</span>block <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(design<span class="sc">$</span>block)</span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>design<span class="sc">$</span>treatment <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(design<span class="sc">$</span>treatment)</span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ANOVA model</span></span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">aov</span>(yield <span class="sc">~</span> rep <span class="sc">+</span> block <span class="sc">%in%</span> rep <span class="sc">+</span> treatment, <span class="at">data =</span> design)</span>
+<span id="cb67-8"><a href="#cb67-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-9"><a href="#cb67-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value  Pr(&gt;F)   
+rep          1   0.27   0.269   1.088 0.35588   
+treatment    8  41.01   5.127  20.738 0.00529 **
+rep:block    4  11.45   2.863  11.581 0.01795 * 
+Residuals    4   0.99   0.247                   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>The ANOVA results indicate that there is no significant difference between replications (F = 1.088, p = 0.35588), showing that the two replications were fairly consistent and did not introduce meaningful variation into the experiment. In contrast, the treatment effect is highly significant (F = 20.738, p = 0.00529), implying that there are real and important differences among the rice varieties in terms of grain yield, and at least one variety performs differently from the others.</p>
+<p>The block within replication effect is also statistically significant (F = 11.581, p = 0.01795), which confirms that there is noticeable variability between blocks, justifying the use of a lattice design to control field heterogeneity. Finally, the residual mean square is relatively small (0.247), suggesting that random experimental error is low and the results are reliable. Overall, the analysis shows that the lattice design effectively controlled field variation and allowed clear detection of differences among rice varieties.</p>
+<section id="compare-treatment-mean" class="level3" data-number="12.5.1">
+<h3 data-number="12.5.1" class="anchored" data-anchor-id="compare-treatment-mean"><span class="header-section-number">12.5.1</span> compare treatment mean</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean yield per variety</span></span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(yield <span class="sc">~</span> treatment, <span class="at">data =</span> design, mean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  treatment yield
+1        V1 27.75
+2        V2 31.20
+3        V3 30.70
+4        V4 30.90
+5        V5 32.20
+6        V6 30.10
+7        V7 27.45
+8        V8 28.90
+9        V9 29.40</code></pre>
+</div>
+</div>
+<p>The mean yield results show clear differences among the nine rice varieties. Variety V5 has the highest average yield (32.20 tons/ha), followed by V2 (31.20 tons/ha) and V4 (30.90 tons/ha), indicating that these varieties perform better under the given field conditions. On the other hand, V7 (27.45 tons/ha) and V1 (27.75 tons/ha) show the lowest yields, suggesting relatively poorer performance. The remaining varieties (V3, V6, V8, and V9) have intermediate yields ranging from about 28.9 to 30.7 tons/ha. Overall, the results indicate noticeable variation in performance among the rice varieties, with V5 appearing as the most promising candidate for higher yield under the experimental conditions</p>
+</section>
+</section>
+<section id="conclusion-1" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="conclusion-1"><span class="header-section-number">12.6</span> Conclusion</h2>
+<p>This study applied a lattice design to evaluate the performance of nine rice varieties under heterogeneous field conditions. The results showed that there were significant differences among the rice varieties in terms of grain yield, indicating that the choice of variety has a strong effect on productivity. The block effects were also significant, confirming the presence of field variability and justifying the use of a lattice design to control environmental heterogeneity.</p>
+<p>The replication effect was not significant, suggesting consistency between the two experimental layouts. Overall, the lattice design proved to be effective in improving the precision of comparisons among treatments by reducing the influence of field variation. Based on the mean yields, varieties such as V5, V2, and V4 showed better performance and can be considered promising for higher yield under similar conditions.</p>
+</section>
 </section>
 
 </main>

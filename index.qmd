@@ -5,7 +5,7 @@ author:
   - "ADJABO Akpadoton Fruiderose "
   - "AVOCEVOU Romuald"
   - "NYAKWELA Daniel Kadoke"
-  - "Group Number: 5"
+  - "Group Number: 10"
 
 date: today
 
@@ -496,3 +496,127 @@ cat(sprintf("λ(t-1) = r(k-1)  ?  %d × %d = %d = %d × %d = %d  →  %s\n",
 cat(sprintf("b ≥ t (Fisher)   ?  %d ≥ %d  →  %s\n",
             b, t, ifelse(b >= t, "✓ YES", "✗ NO")))
 ```
+
+
+
+# Lattice design
+
+## Introduction
+
+In agricultural experiments, researchers often need to compare a large number of crop varieties under field conditions that are not uniform. Variations in soil fertility, moisture, and other environmental factors can significantly affect the observed yield, making it difficult to obtain fair comparisons among varieties.
+
+A common approach to control such variability is the use of blocking techniques. However, when the number of varieties is large, it becomes impractical to include all treatments within a single block. In such cases, **lattice designs** provide an efficient alternative.
+
+A lattice design is a type of incomplete block design particularly suitable when the number of treatments is equal to \( v = k^2 \), where \( k \) is the block size. In this design, treatments are arranged into small, homogeneous blocks and systematically reallocated across multiple replications. This structure improves the precision of comparisons while maintaining manageable block sizes.
+
+In this practical, we consider an experiment involving **9 rice varieties** arranged in a **simple lattice design with block size \( k = 3 \)** and **two replications**. The objective is to simulate yield data (in tons per hectare), explore the structure of the design, and perform statistical analysis using R.
+
+This exercise will help demonstrate how lattice designs handle field variability and improve the reliability of treatment comparisons in agricultural research.
+
+
+## Full Statistical Model
+
+In this lattice design experiment, the observed yield can be described using the following linear model:
+
+\[
+Y_{ijk} = \mu + \rho_i + \beta_{j(i)} + \tau_k + \varepsilon_{ijk}
+\]
+
+where \(Y_{ijk}\) represents the observed yield of the \(k\)-th rice variety in the \(j\)-th block of the \(i\)-th replication. The term \(\mu\) denotes the overall mean yield of all observations. The parameter \(\rho_i\) represents the effect of the \(i\)-th replication, capturing differences between the two field layouts. The term \(\beta_{j(i)}\) represents the effect of the \(j\)-th block within the \(i\)-th replication, accounting for variability in soil and environmental conditions within each replication. The parameter \(\tau_k\) represents the effect of the \(k\)-th rice variety, which is the main factor of interest in the study. Finally, \(\varepsilon_{ijk}\) is the random error term assumed to follow a normal distribution with mean zero and constant variance.
+
+This model assumes that all effects are additive, errors are independent, and the variance is constant across all observations.
+
+
+
+## Create the design structure
+
+
+```{r}
+# Treatments
+treatment <- c(
+  "V1","V2","V3",
+  "V4","V5","V6",
+  "V7","V8","V9",
+  "V1","V4","V7",
+  "V2","V5","V8",
+  "V3","V6","V9"
+)
+
+# Blocks
+block <- c(
+  rep("B1",3), rep("B2",3), rep("B3",3),
+  rep("B4",3), rep("B5",3), rep("B6",3)
+)
+
+# Replications
+rep <- c(rep(1,9), rep(2,9))
+
+# Combine
+design <- data.frame(rep, block, treatment)
+```
+
+
+
+
+
+
+## simulating the data
+
+```{r}
+set.seed(123)
+
+# Treatment effects (true variety performance)
+trt_effect <- c(V1=28, V2=30, V3=29,
+                V4=31, V5=32, V6=30,
+                V7=27, V8=29, V9=31)
+
+# Block effects (soil/environment)
+block_effect <- c(B1=1, B2=-1, B3=0.5,
+                  B4=-0.5, B5=1.2, B6=-1)
+
+# Generate yield
+design$yield <- trt_effect[design$treatment] +
+                block_effect[design$block] +
+                rnorm(18, 0, 1)
+
+# Round values
+design$yield <- round(design$yield,1)
+
+# View data
+design
+```
+
+## Analysis
+
+```{r}
+# Convert to factors
+design$rep <- as.factor(design$rep)
+design$block <- as.factor(design$block)
+design$treatment <- as.factor(design$treatment)
+
+# ANOVA model
+model <- aov(yield ~ rep + block %in% rep + treatment, data = design)
+
+summary(model)
+```
+The ANOVA results indicate that there is no significant difference between replications (F = 1.088, p = 0.35588), showing that the two replications were fairly consistent and did not introduce meaningful variation into the experiment. In contrast, the treatment effect is highly significant (F = 20.738, p = 0.00529), implying that there are real and important differences among the rice varieties in terms of grain yield, and at least one variety performs differently from the others. 
+
+
+The block within replication effect is also statistically significant (F = 11.581, p = 0.01795), which confirms that there is noticeable variability between blocks, justifying the use of a lattice design to control field heterogeneity. Finally, the residual mean square is relatively small (0.247), suggesting that random experimental error is low and the results are reliable. Overall, the analysis shows that the lattice design effectively controlled field variation and allowed clear detection of differences among rice varieties.
+
+
+### compare treatment mean
+
+```{r}
+# Mean yield per variety
+aggregate(yield ~ treatment, data = design, mean)
+```
+
+The mean yield results show clear differences among the nine rice varieties. Variety V5 has the highest average yield (32.20 tons/ha), followed by V2 (31.20 tons/ha) and V4 (30.90 tons/ha), indicating that these varieties perform better under the given field conditions. On the other hand, V7 (27.45 tons/ha) and V1 (27.75 tons/ha) show the lowest yields, suggesting relatively poorer performance. The remaining varieties (V3, V6, V8, and V9) have intermediate yields ranging from about 28.9 to 30.7 tons/ha. Overall, the results indicate noticeable variation in performance among the rice varieties, with V5 appearing as the most promising candidate for higher yield under the experimental conditions
+
+
+## Conclusion
+
+This study applied a lattice design to evaluate the performance of nine rice varieties under heterogeneous field conditions. The results showed that there were significant differences among the rice varieties in terms of grain yield, indicating that the choice of variety has a strong effect on productivity. The block effects were also significant, confirming the presence of field variability and justifying the use of a lattice design to control environmental heterogeneity.
+
+The replication effect was not significant, suggesting consistency between the two experimental layouts. Overall, the lattice design proved to be effective in improving the precision of comparisons among treatments by reducing the influence of field variation. Based on the mean yields, varieties such as V5, V2, and V4 showed better performance and can be considered promising for higher yield under similar conditions.
